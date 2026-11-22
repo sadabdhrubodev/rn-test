@@ -24,10 +24,7 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#6200ee"
       },
-      "permissions": [
-        "REQUEST_INSTALL_PACKAGES",
-        "POST_NOTIFICATIONS"
-      ]
+      "permissions": ["REQUEST_INSTALL_PACKAGES", "POST_NOTIFICATIONS"]
     },
     "web": {
       "bundler": "metro",

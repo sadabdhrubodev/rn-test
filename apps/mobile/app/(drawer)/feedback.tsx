@@ -1,13 +1,7 @@
-import { useState } from 'react';
-import { router } from 'expo-router';
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import RoundedButton from '../../components/RoundedButton';
 
 export default function FeedbackScreen() {
@@ -31,9 +25,7 @@ export default function FeedbackScreen() {
           <Ionicons name="checkmark" size={44} color="#fff" />
         </View>
         <Text style={styles.title}>Thanks!</Text>
-        <Text style={styles.subtitle}>
-          Your {rating}-star feedback was recorded.
-        </Text>
+        <Text style={styles.subtitle}>Your {rating}-star feedback was recorded.</Text>
         <RoundedButton title="Go Back" onPress={() => router.back()} />
       </View>
     );
@@ -46,11 +38,7 @@ export default function FeedbackScreen() {
       <View style={styles.stars}>
         {[1, 2, 3, 4, 5].map((star) => (
           <Pressable key={star} onPress={() => setRating(star)}>
-            <Ionicons
-              name={star <= rating ? 'star' : 'star-outline'}
-              size={34}
-              color="#6200ee"
-            />
+            <Ionicons name={star <= rating ? 'star' : 'star-outline'} size={34} color="#6200ee" />
           </Pressable>
         ))}
       </View>

@@ -8,26 +8,26 @@ export default function AboutScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.content}>
-      <Text style={styles.title}>About</Text>
-      <Text style={styles.subtitle}>
-        Minimal Hello World app built with Expo and React Native.
-      </Text>
-      <View style={styles.card}>
-        <View style={styles.infoRow}>
-          <Text style={styles.label}>App</Text>
-          <Text style={styles.value}>HelloWorld</Text>
+        <Text style={styles.title}>About</Text>
+        <Text style={styles.subtitle}>
+          Minimal Hello World app built with Expo and React Native.
+        </Text>
+        <View style={styles.card}>
+          <View style={styles.infoRow}>
+            <Text style={styles.label}>App</Text>
+            <Text style={styles.value}>HelloWorld</Text>
+          </View>
+          <View style={styles.divider} />
+          <View style={styles.infoRow}>
+            <Text style={styles.label}>Version</Text>
+            <Text style={styles.value}>{versionName}</Text>
+          </View>
+          <View style={styles.divider} />
+          <View style={styles.infoRow}>
+            <Text style={styles.label}>Build</Text>
+            <Text style={styles.value}>{versionCode}</Text>
+          </View>
         </View>
-        <View style={styles.divider} />
-        <View style={styles.infoRow}>
-          <Text style={styles.label}>Version</Text>
-          <Text style={styles.value}>{versionName}</Text>
-        </View>
-        <View style={styles.divider} />
-        <View style={styles.infoRow}>
-          <Text style={styles.label}>Build</Text>
-          <Text style={styles.value}>{versionCode}</Text>
-        </View>
-      </View>
       </View>
     </View>
   );

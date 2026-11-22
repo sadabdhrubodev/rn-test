@@ -7,8 +7,8 @@ export default function DetailsScreen() {
     <View style={styles.container}>
       <Text style={styles.title}>Details Screen</Text>
       <Text style={styles.subtitle}>
-        This is the details screen of the Hello World app. It sits on top of
-        the tab navigator in the stack.
+        This is the details screen of the Hello World app. It sits on top of the tab navigator in
+        the stack.
       </Text>
       <RoundedButton title="Go Back" onPress={() => router.back()} />
     </View>

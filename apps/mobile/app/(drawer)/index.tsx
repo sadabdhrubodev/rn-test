@@ -22,37 +22,37 @@ const MENU = [
     icon: 'settings' as const,
     route: '/settings' as const,
   },
-    {
-      title: 'About',
-      subtitle: 'App version and info',
-      icon: 'information-circle' as const,
-      route: '/about' as const,
-    },
-    {
-      title: 'App Update',
-      subtitle: 'Check for and install updates',
-      icon: 'arrow-down-circle' as const,
-      route: '/update' as const,
-    },
-    {
-      title: 'Notifications',
-      subtitle: 'See recent alerts',
-      icon: 'notifications' as const,
-      route: '/notifications' as const,
-    },
-    {
-      title: 'Help & FAQ',
-      subtitle: 'Answers to common questions',
-      icon: 'help-circle' as const,
-      route: '/help' as const,
-    },
-    {
-      title: 'Feedback',
-      subtitle: 'Rate the app and send a message',
-      icon: 'chatbubble-ellipses' as const,
-      route: '/feedback' as const,
-    },
-  ];
+  {
+    title: 'About',
+    subtitle: 'App version and info',
+    icon: 'information-circle' as const,
+    route: '/about' as const,
+  },
+  {
+    title: 'App Update',
+    subtitle: 'Check for and install updates',
+    icon: 'arrow-down-circle' as const,
+    route: '/update' as const,
+  },
+  {
+    title: 'Notifications',
+    subtitle: 'See recent alerts',
+    icon: 'notifications' as const,
+    route: '/notifications' as const,
+  },
+  {
+    title: 'Help & FAQ',
+    subtitle: 'Answers to common questions',
+    icon: 'help-circle' as const,
+    route: '/help' as const,
+  },
+  {
+    title: 'Feedback',
+    subtitle: 'Rate the app and send a message',
+    icon: 'chatbubble-ellipses' as const,
+    route: '/feedback' as const,
+  },
+];
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
@@ -67,34 +67,29 @@ export default function HomeScreen() {
         ]}
         showsVerticalScrollIndicator={false}
       >
-      <View style={styles.hero}>
-        <View style={styles.heroIcon}>
-          <Ionicons name="sparkles" size={36} color="#fff" />
+        <View style={styles.hero}>
+          <View style={styles.heroIcon}>
+            <Ionicons name="sparkles" size={36} color="#fff" />
+          </View>
+          <Text style={styles.title}>Hello World</Text>
+          <Text style={styles.subtitle}>Welcome to your Expo app with bottom tab navigation.</Text>
         </View>
-        <Text style={styles.title}>Hello World</Text>
-        <Text style={styles.subtitle}>
-          Welcome to your Expo app with bottom tab navigation.
-        </Text>
-      </View>
-      {MENU.map((item) => (
-        <Pressable
-          key={item.route}
-          onPress={() => router.push(item.route)}
-          style={({ pressed }) => [
-            styles.card,
-            pressed && styles.cardPressed,
-          ]}
-        >
-          <View style={styles.iconCircle}>
-            <Ionicons name={item.icon} size={22} color="#6200ee" />
-          </View>
-          <View style={styles.cardText}>
-            <Text style={styles.cardTitle}>{item.title}</Text>
-            <Text style={styles.cardSubtitle}>{item.subtitle}</Text>
-          </View>
-          <Ionicons name="chevron-forward" size={20} color="#bbb" />
-        </Pressable>
-      ))}
+        {MENU.map((item) => (
+          <Pressable
+            key={item.route}
+            onPress={() => router.push(item.route)}
+            style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
+          >
+            <View style={styles.iconCircle}>
+              <Ionicons name={item.icon} size={22} color="#6200ee" />
+            </View>
+            <View style={styles.cardText}>
+              <Text style={styles.cardTitle}>{item.title}</Text>
+              <Text style={styles.cardSubtitle}>{item.subtitle}</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color="#bbb" />
+          </Pressable>
+        ))}
       </ScrollView>
     </View>
   );

@@ -5,9 +5,5 @@ export function formatVersion(versionName: string, versionCode: number): string 
 }
 
 export function isNewerVersion(remoteCode: number, currentCode: number): boolean {
-  return (
-    Number.isFinite(remoteCode) &&
-    Number.isFinite(currentCode) &&
-    remoteCode > currentCode
-  );
+  return Number.isFinite(remoteCode) && Number.isFinite(currentCode) && remoteCode > currentCode;
 }

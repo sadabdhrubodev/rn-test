@@ -62,20 +62,20 @@ packages/
 
 ## Package list (exact)
 
-| Package | Kothay | Kaj |
-|---|---|---|
-| `@nestjs/common`, `@nestjs/core`, `@nestjs/platform-express` | `apps/api` | NestJS framework |
-| `reflect-metadata`, `rxjs` | `apps/api` | Nest peer/runtime |
-| `@orpc/server` | `apps/api` | Implement contract, middleware, `ORPCError`, `onError` |
-| `@orpc/contract` | `apps/api` + `packages/contract` | Contract define (types/routing) |
-| `@orpc/nest` | `apps/api` | NestJS integration (`ORPCModule`, `@Implement`) |
-| `@orpc/client` | `apps/mobile` | Type-safe client (`createORPCClient`, `RPCLink`) |
-| `@orpc/tanstack-query` | `apps/mobile` | React hooks integration |
-| `@tanstack/react-query` | `apps/mobile` | Query cache (peer dep) |
-| `@orpc/openapi` | `apps/api` (optional, pore) | Same router theke auto OpenAPI spec + Scalar UI |
-| `zod` | `packages/contract` (shared) | Input/output validation schema |
-| `drizzle-orm` (latest RC) + `drizzle-kit` + `postgres` | `apps/api` | DB access (already locked) |
-| `bcryptjs` | `apps/api` | Password hash (already locked) |
+| Package                                                      | Kothay                           | Kaj                                                    |
+| ------------------------------------------------------------ | -------------------------------- | ------------------------------------------------------ |
+| `@nestjs/common`, `@nestjs/core`, `@nestjs/platform-express` | `apps/api`                       | NestJS framework                                       |
+| `reflect-metadata`, `rxjs`                                   | `apps/api`                       | Nest peer/runtime                                      |
+| `@orpc/server`                                               | `apps/api`                       | Implement contract, middleware, `ORPCError`, `onError` |
+| `@orpc/contract`                                             | `apps/api` + `packages/contract` | Contract define (types/routing)                        |
+| `@orpc/nest`                                                 | `apps/api`                       | NestJS integration (`ORPCModule`, `@Implement`)        |
+| `@orpc/client`                                               | `apps/mobile`                    | Type-safe client (`createORPCClient`, `RPCLink`)       |
+| `@orpc/tanstack-query`                                       | `apps/mobile`                    | React hooks integration                                |
+| `@tanstack/react-query`                                      | `apps/mobile`                    | Query cache (peer dep)                                 |
+| `@orpc/openapi`                                              | `apps/api` (optional, pore)      | Same router theke auto OpenAPI spec + Scalar UI        |
+| `zod`                                                        | `packages/contract` (shared)     | Input/output validation schema                         |
+| `drizzle-orm` (latest RC) + `drizzle-kit` + `postgres`       | `apps/api`                       | DB access (already locked)                             |
+| `bcryptjs`                                                   | `apps/api`                       | Password hash (already locked)                         |
 
 Sob version root `catalog` e add hobe; workspace gulo `"catalog:"`
 reference korbe. Mobile side `@orpc/*` + `@tanstack/react-query` pure JS

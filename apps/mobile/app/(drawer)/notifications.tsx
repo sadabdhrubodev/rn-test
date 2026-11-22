@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react';
+import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
+import { useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Linking,
@@ -10,7 +11,6 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import * as Notifications from 'expo-notifications';
 import RoundedButton from '../../components/RoundedButton';
 
 // Show the notification even when the app is open in the foreground.
@@ -36,22 +36,16 @@ const SCHEDULE_TIMEOUT_MS = 60000;
 let cachedPermissionGranted: boolean | null = null;
 let channelReady: Promise<void> | null = null;
 
-function withTimeout<T>(
-  promise: Promise<T>,
-  label: string,
-  ms: number
-): Promise<T> {
+function withTimeout<T>(promise: Promise<T>, label: string, ms: number): Promise<T> {
   return Promise.race([
     promise,
     new Promise<never>((_, reject) =>
-      setTimeout(() => reject(new Error(`${label} timed out`)), ms)
+      setTimeout(() => reject(new Error(`${label} timed out`)), ms),
     ),
   ]);
 }
 
-async function ensurePermission(
-  onStep: (step: string) => void
-): Promise<boolean> {
+async function ensurePermission(onStep: (step: string) => void): Promise<boolean> {
   if (cachedPermissionGranted) {
     return true;
   }
@@ -59,7 +53,7 @@ async function ensurePermission(
   const current = await withTimeout(
     Notifications.getPermissionsAsync(),
     'Permission check',
-    PERMISSION_TIMEOUT_MS
+    PERMISSION_TIMEOUT_MS,
   );
   if (current.granted) {
     cachedPermissionGranted = true;
@@ -69,7 +63,7 @@ async function ensurePermission(
   const requested = await withTimeout(
     Notifications.requestPermissionsAsync(),
     'Permission request',
-    PERMISSION_TIMEOUT_MS
+    PERMISSION_TIMEOUT_MS,
   );
   cachedPermissionGranted = requested.granted;
   return requested.granted;
@@ -91,7 +85,7 @@ async function ensureChannel(): Promise<void> {
         lightColor: '#6200ee',
       }).then(() => undefined),
       'Channel setup',
-      PERMISSION_TIMEOUT_MS
+      PERMISSION_TIMEOUT_MS,
     ).catch((e) => {
       channelReady = null;
       throw e;
@@ -124,7 +118,7 @@ export default function NotificationsScreen() {
       }
       if (!allowed) {
         setStatus(
-          'Notification permission denied. Settings theke allow koro, tarpor abar try koro.'
+          'Notification permission denied. Settings theke allow koro, tarpor abar try koro.',
         );
         setNeedsSettings(true);
         return;
@@ -151,7 +145,7 @@ export default function NotificationsScreen() {
           trigger: { channelId: CHANNEL_ID },
         }),
         'Scheduling',
-        SCHEDULE_TIMEOUT_MS
+        SCHEDULE_TIMEOUT_MS,
       );
       if (alive()) {
         const at = new Date().toLocaleTimeString();
@@ -161,9 +155,7 @@ export default function NotificationsScreen() {
       // A failed attempt may mean a stale cached grant — re-check next time.
       cachedPermissionGranted = null;
       if (alive()) {
-        setStatus(
-          e instanceof Error ? e.message : 'Failed to send notification.'
-        );
+        setStatus(e instanceof Error ? e.message : 'Failed to send notification.');
         setNeedsSettings(true);
       }
     } finally {
@@ -193,13 +185,11 @@ export default function NotificationsScreen() {
       showsVerticalScrollIndicator={false}
     >
       <Text style={styles.title}>Notifications</Text>
-      <Text style={styles.subtitle}>
-        Button press korle sathe sathe notification ashbe.
-      </Text>
+      <Text style={styles.subtitle}>Button press korle sathe sathe notification ashbe.</Text>
       <Text style={styles.hint}>
-        Derite asle phone er Settings {'>'} Apps {'>'} Sadab Dhrubo {'>'}{' '}
-        Battery saver e “No restrictions” dao ar Autostart on rakho — MIUI
-        battery optimization notification atke rakhte pare.
+        Derite asle phone er Settings {'>'} Apps {'>'} Sadab Dhrubo {'>'} Battery saver e “No
+        restrictions” dao ar Autostart on rakho — MIUI battery optimization notification atke rakhte
+        pare.
       </Text>
 
       <View style={styles.card}>
@@ -239,11 +229,7 @@ export default function NotificationsScreen() {
         />
       )}
 
-      <RoundedButton
-        title="Go Back"
-        variant="outline"
-        onPress={() => router.back()}
-      />
+      <RoundedButton title="Go Back" variant="outline" onPress={() => router.back()} />
     </ScrollView>
   );
 }

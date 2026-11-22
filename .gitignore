@@ -17,6 +17,14 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# Env / secrets (never commit real values; .env.example stays tracked)
+.env
+.env.local
+.env.*.local
+
+# Local DB backups
+.backups/
+
 # OS
 .DS_Store
 *.pem
@@ -27,6 +35,11 @@ yarn-error.log*
 # Turbo cache
 .turbo/
 apps/mobile/.turbo/
+
+# Next.js
+.next/
+apps/admin/.next/
+out/
 
 # TypeScript
 *.tsbuildinfo

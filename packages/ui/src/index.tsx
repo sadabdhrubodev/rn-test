@@ -1,4 +1,4 @@
-import { StyleSheet, Text, type StyleProp, type TextStyle } from 'react-native';
+import { type StyleProp, StyleSheet, Text, type TextStyle } from 'react-native';
 
 type PillProps = {
   label: string;

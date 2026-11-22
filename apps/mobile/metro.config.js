@@ -1,5 +1,5 @@
 const { getDefaultConfig } = require('expo/metro-config');
-const path = require('path');
+const path = require('node:path');
 
 // Monorepo wiring: the app lives in apps/mobile, shared packages live in
 // packages/*. Metro must watch the whole workspace so symlinked workspace

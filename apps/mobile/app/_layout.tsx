@@ -1,7 +1,7 @@
-import { useCallback, useState } from 'react';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import { useCallback, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import AnimatedSplash from '../components/AnimatedSplash';
 import UpdatePrompt from '../components/UpdatePrompt';
@@ -41,9 +41,7 @@ export default function RootLayout() {
       </Stack>
       <StatusBar style="light" />
       {splashDone && <UpdatePrompt />}
-      {!splashDone && (
-        <AnimatedSplash onReady={hideNativeSplash} onFinished={finishSplash} />
-      )}
+      {!splashDone && <AnimatedSplash onReady={hideNativeSplash} onFinished={finishSplash} />}
     </SafeAreaProvider>
   );
 }

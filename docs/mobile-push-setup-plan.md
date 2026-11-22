@@ -11,10 +11,10 @@ Status: planned, not implemented yet. Backend push er companion doc:
 
 ## Keno dutai lagbe
 
-| Package | Status | Kaj |
-|---|---|---|
-| `expo-notifications` | Ache (`catalog:`) | Permission, channel, local fire, `getExpoPushTokenAsync()` |
-| `expo-device` | Nai, add hobe | `isDevice` check (emulator token kaj kore na), brand/model (multi-device manage) |
+| Package              | Status            | Kaj                                                                              |
+| -------------------- | ----------------- | -------------------------------------------------------------------------------- |
+| `expo-notifications` | Ache (`catalog:`) | Permission, channel, local fire, `getExpoPushTokenAsync()`                       |
+| `expo-device`        | Nai, add hobe     | `isDevice` check (emulator token kaj kore na), brand/model (multi-device manage) |
 
 ## Phase 0 — Dashboard (age thekei plan e ache)
 

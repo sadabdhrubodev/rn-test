@@ -22,7 +22,7 @@ function withArm64Only(config) {
     }
     if (!VERSION_NAME_ANCHOR.test(contents)) {
       throw new Error(
-        '[withArm64Only] Could not find versionName in android/app/build.gradle, refusing to guess where abiFilters goes.'
+        '[withArm64Only] Could not find versionName in android/app/build.gradle, refusing to guess where abiFilters goes.',
       );
     }
     config.modResults.contents = contents.replace(
@@ -39,7 +39,7 @@ function withArm64Only(config) {
         `            cmake {\n` +
         `                abiFilters 'arm64-v8a'\n` +
         `            }\n` +
-        `        }`
+        `        }`,
     );
     return config;
   });

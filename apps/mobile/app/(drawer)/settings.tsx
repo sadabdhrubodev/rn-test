@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
+import { useState } from 'react';
+import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 
 export default function SettingsScreen() {
   const [notifications, setNotifications] = useState(true);
@@ -10,40 +10,40 @@ export default function SettingsScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.content}>
-      <Text style={styles.title}>Settings</Text>
-      <View style={styles.card}>
-        <View style={styles.settingRow}>
-          <View>
-            <Text style={styles.label}>Notifications</Text>
-            <Text style={styles.hint}>Get updates and alerts</Text>
+        <Text style={styles.title}>Settings</Text>
+        <View style={styles.card}>
+          <View style={styles.settingRow}>
+            <View>
+              <Text style={styles.label}>Notifications</Text>
+              <Text style={styles.hint}>Get updates and alerts</Text>
+            </View>
+            <Switch
+              value={notifications}
+              onValueChange={setNotifications}
+              trackColor={{ false: '#ccc', true: '#6200ee' }}
+            />
           </View>
-          <Switch
-            value={notifications}
-            onValueChange={setNotifications}
-            trackColor={{ false: '#ccc', true: '#6200ee' }}
-          />
+          <View style={styles.divider} />
+          <Pressable style={styles.settingRow} onPress={() => router.push('/update')}>
+            <View>
+              <Text style={styles.label}>App updates</Text>
+              <Text style={styles.hint}>Check for and install updates</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color="#bbb" />
+          </Pressable>
+          <View style={styles.divider} />
+          <View style={styles.settingRow}>
+            <View>
+              <Text style={styles.label}>Dark mode</Text>
+              <Text style={styles.hint}>Easier on the eyes at night</Text>
+            </View>
+            <Switch
+              value={darkMode}
+              onValueChange={setDarkMode}
+              trackColor={{ false: '#ccc', true: '#6200ee' }}
+            />
+          </View>
         </View>
-        <View style={styles.divider} />
-        <Pressable style={styles.settingRow} onPress={() => router.push('/update')}>
-          <View>
-            <Text style={styles.label}>App updates</Text>
-            <Text style={styles.hint}>Check for and install updates</Text>
-          </View>
-          <Ionicons name="chevron-forward" size={20} color="#bbb" />
-        </Pressable>
-        <View style={styles.divider} />
-        <View style={styles.settingRow}>
-          <View>
-            <Text style={styles.label}>Dark mode</Text>
-            <Text style={styles.hint}>Easier on the eyes at night</Text>
-          </View>
-          <Switch
-            value={darkMode}
-            onValueChange={setDarkMode}
-            trackColor={{ false: '#ccc', true: '#6200ee' }}
-          />
-        </View>
-      </View>
       </View>
     </View>
   );

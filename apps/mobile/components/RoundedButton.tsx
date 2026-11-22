@@ -1,10 +1,4 @@
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  type StyleProp,
-  type ViewStyle,
-} from 'react-native';
+import { Pressable, type StyleProp, StyleSheet, Text, type ViewStyle } from 'react-native';
 
 type Props = {
   title: string;
@@ -14,12 +8,7 @@ type Props = {
 };
 
 /** Pill-shaped button to replace the stock (blocky) React Native Button. */
-export default function RoundedButton({
-  title,
-  onPress,
-  variant = 'primary',
-  style,
-}: Props) {
+export default function RoundedButton({ title, onPress, variant = 'primary', style }: Props) {
   const filled = variant === 'primary';
   return (
     <Pressable
@@ -31,9 +20,7 @@ export default function RoundedButton({
         style,
       ]}
     >
-      <Text style={[styles.text, filled ? styles.primaryText : styles.outlineText]}>
-        {title}
-      </Text>
+      <Text style={[styles.text, filled ? styles.primaryText : styles.outlineText]}>{title}</Text>
     </Pressable>
   );
 }

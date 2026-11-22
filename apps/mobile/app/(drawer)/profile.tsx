@@ -4,21 +4,21 @@ export default function ProfileScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.content}>
-      <View style={styles.avatarCircle}>
-        <Text style={styles.avatarText}>S</Text>
-      </View>
-      <Text style={styles.title}>Profile</Text>
-      <View style={styles.card}>
-        <Text style={styles.row}>
-          <Text style={styles.label}>Name: </Text>Sadab Dhrubo
-        </Text>
-        <Text style={styles.row}>
-          <Text style={styles.label}>Email: </Text>sadab@example.com
-        </Text>
-        <Text style={styles.row}>
-          <Text style={styles.label}>Member since: </Text>2026
-        </Text>
-      </View>
+        <View style={styles.avatarCircle}>
+          <Text style={styles.avatarText}>S</Text>
+        </View>
+        <Text style={styles.title}>Profile</Text>
+        <View style={styles.card}>
+          <Text style={styles.row}>
+            <Text style={styles.label}>Name: </Text>Sadab Dhrubo
+          </Text>
+          <Text style={styles.row}>
+            <Text style={styles.label}>Email: </Text>sadab@example.com
+          </Text>
+          <Text style={styles.row}>
+            <Text style={styles.label}>Member since: </Text>2026
+          </Text>
+        </View>
       </View>
     </View>
   );

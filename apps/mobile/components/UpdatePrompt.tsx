@@ -24,9 +24,7 @@ export default function UpdatePrompt() {
       }
       // Never override an in-progress download/error dialog.
       setPhase((current) =>
-        current.kind === 'idle'
-          ? { kind: 'available', remote: result.remote }
-          : current
+        current.kind === 'idle' ? { kind: 'available', remote: result.remote } : current,
       );
     };
     runCheck();
@@ -57,7 +55,7 @@ export default function UpdatePrompt() {
     setPhase({ kind: 'downloading', remote, progress: 0 });
     try {
       await downloadAndInstallApk(remote.apkUrl, (fraction) =>
-        setPhase({ kind: 'downloading', remote, progress: fraction })
+        setPhase({ kind: 'downloading', remote, progress: fraction }),
       );
       // System installer is now open; hide the prompt behind it.
       setPhase({ kind: 'idle' });
@@ -70,12 +68,9 @@ export default function UpdatePrompt() {
     }
   };
 
-  const percent =
-    phase.kind === 'downloading' ? Math.round(phase.progress * 100) : 0;
+  const percent = phase.kind === 'downloading' ? Math.round(phase.progress * 100) : 0;
   const versionLabel =
-    phase.kind === 'available' || phase.kind === 'downloading'
-      ? phase.remote.versionName
-      : '';
+    phase.kind === 'available' || phase.kind === 'downloading' ? phase.remote.versionName : '';
 
   return (
     <Modal transparent animationType="fade" onRequestClose={dismiss}>
@@ -91,9 +86,7 @@ export default function UpdatePrompt() {
                 </Pressable>
                 <Pressable
                   style={styles.primaryButton}
-                  onPress={() =>
-                    setPhase({ kind: 'available', remote: phase.remote })
-                  }
+                  onPress={() => setPhase({ kind: 'available', remote: phase.remote })}
                 >
                   <Text style={styles.primaryText}>Retry</Text>
                 </Pressable>
@@ -107,9 +100,7 @@ export default function UpdatePrompt() {
               </Text>
               {phase.kind === 'downloading' ? (
                 <View style={styles.progressTrack}>
-                  <View
-                    style={[styles.progressFill, { width: `${percent}%` }]}
-                  />
+                  <View style={[styles.progressFill, { width: `${percent}%` }]} />
                 </View>
               ) : null}
               <Text style={styles.percent}>

@@ -30,16 +30,16 @@ ekhane sudhu plan thakbe, code na.
 
 ## Package list (exact)
 
-| Package | Kothay | Kaj |
-|---|---|---|
-| `@nestjs/common`, `@nestjs/core`, `@nestjs/platform-express` | `apps/api` | API framework |
-| `reflect-metadata`, `rxjs` | `apps/api` | Nest peer/runtime |
-| `drizzle-orm` (latest RC) | `apps/api` | DB access (pg dialect) |
-| `drizzle-kit` (latest RC) | `apps/api` dev | Migration generate |
-| `postgres` | `apps/api` | pg driver (native chara) |
-| `bcryptjs` | `apps/api` | Password hash (pure JS, native build jhamela nai) |
-| `expo-secure-store` | `apps/mobile` (notun, native) | Token storage on phone |
-| `expo-server-sdk` | `apps/api` (pore, push er somoy) | Per-user push send (ekhon na) |
+| Package                                                      | Kothay                           | Kaj                                               |
+| ------------------------------------------------------------ | -------------------------------- | ------------------------------------------------- |
+| `@nestjs/common`, `@nestjs/core`, `@nestjs/platform-express` | `apps/api`                       | API framework                                     |
+| `reflect-metadata`, `rxjs`                                   | `apps/api`                       | Nest peer/runtime                                 |
+| `drizzle-orm` (latest RC)                                    | `apps/api`                       | DB access (pg dialect)                            |
+| `drizzle-kit` (latest RC)                                    | `apps/api` dev                   | Migration generate                                |
+| `postgres`                                                   | `apps/api`                       | pg driver (native chara)                          |
+| `bcryptjs`                                                   | `apps/api`                       | Password hash (pure JS, native build jhamela nai) |
+| `expo-secure-store`                                          | `apps/mobile` (notun, native)    | Token storage on phone                            |
+| `expo-server-sdk`                                            | `apps/api` (pore, push er somoy) | Per-user push send (ekhon na)                     |
 
 Sob version root `catalog` theke ashbe. `expo-secure-store` native
 module bole app side e version bump + notun APK lagbe.

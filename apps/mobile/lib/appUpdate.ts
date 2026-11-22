@@ -56,10 +56,7 @@ export async function checkForUpdate(): Promise<UpdateCheckResult> {
       return { available: false };
     }
     const remote = (await res.json()) as Partial<RemoteVersion>;
-    if (
-      typeof remote.versionCode !== 'number' ||
-      !Number.isFinite(remote.versionCode)
-    ) {
+    if (typeof remote.versionCode !== 'number' || !Number.isFinite(remote.versionCode)) {
       return { available: false };
     }
     if (remote.versionCode > currentVersionCode) {
@@ -85,23 +82,16 @@ export async function checkForUpdate(): Promise<UpdateCheckResult> {
  */
 export async function downloadAndInstallApk(
   apkUrl: string,
-  onProgress: (fraction: number) => void
+  onProgress: (fraction: number) => void,
 ): Promise<void> {
-  const targetUri = (FileSystem.cacheDirectory ?? '') + 'app-release.apk';
-  const task = FileSystem.createDownloadResumable(
-    apkUrl,
-    targetUri,
-    {},
-    (progress) => {
-      if (progress.totalBytesExpectedToWrite > 0) {
-        onProgress(
-          progress.totalBytesWritten / progress.totalBytesExpectedToWrite
-        );
-      }
+  const targetUri = `${FileSystem.cacheDirectory ?? ''}app-release.apk`;
+  const task = FileSystem.createDownloadResumable(apkUrl, targetUri, {}, (progress) => {
+    if (progress.totalBytesExpectedToWrite > 0) {
+      onProgress(progress.totalBytesWritten / progress.totalBytesExpectedToWrite);
     }
-  );
+  });
   const result = await task.downloadAsync();
-  if (!result || result.status !== 200) {
+  if (result?.status !== 200) {
     throw new Error(`Download failed (status ${result?.status ?? 'unknown'})`);
   }
   const contentUri = await FileSystem.getContentUriAsync(result.uri);

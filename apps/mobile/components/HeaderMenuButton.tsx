@@ -1,7 +1,7 @@
-import { router, useNavigation } from 'expo-router';
-import { DrawerActions } from '@react-navigation/native';
-import { Pressable, StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { DrawerActions } from '@react-navigation/native';
+import { router, useNavigation } from 'expo-router';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 /**
  * Header left buttons: the hamburger menu is always visible (opens the

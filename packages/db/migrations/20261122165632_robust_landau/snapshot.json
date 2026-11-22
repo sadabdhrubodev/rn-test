@@ -1,0 +1,57 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "7e7ed714-587d-4f62-9b26-c6201ab03d34",
+  "prevIds": [
+    "fb89305f-ca67-4c8e-8a47-e503aa72ad3f"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "app_admin",
+        "verified_at"
+      ],
+      "writes": [
+        "s|col|public.app_admin.verified_at",
+        "n|col|public.app_admin.verified_at",
+        "e|col|public.app_admin.verified_at"
+      ],
+      "reads": [
+        "n|tbl|public.app_admin",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "app_user",
+        "verified_at"
+      ],
+      "writes": [
+        "s|col|public.app_user.verified_at",
+        "n|col|public.app_user.verified_at",
+        "e|col|public.app_user.verified_at"
+      ],
+      "reads": [
+        "n|tbl|public.app_user",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"app_admin\",\"verified_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"app_user\",\"verified_at\"]"
+    }
+  ]
+}

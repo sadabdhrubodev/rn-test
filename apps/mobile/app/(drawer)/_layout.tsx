@@ -31,9 +31,7 @@ export default function DrawerLayout() {
         options={{
           title: 'Home',
           drawerLabel: 'Home',
-          drawerIcon: ({ color, size }) => (
-            <Ionicons name="home" size={size} color={color} />
-          ),
+          drawerIcon: ({ color, size }) => <Ionicons name="home" size={size} color={color} />,
         }}
       />
       <Drawer.Screen
@@ -41,9 +39,7 @@ export default function DrawerLayout() {
         options={{
           title: 'Profile',
           drawerLabel: 'Profile',
-          drawerIcon: ({ color, size }) => (
-            <Ionicons name="person" size={size} color={color} />
-          ),
+          drawerIcon: ({ color, size }) => <Ionicons name="person" size={size} color={color} />,
         }}
       />
       <Drawer.Screen
@@ -51,9 +47,7 @@ export default function DrawerLayout() {
         options={{
           title: 'Settings',
           drawerLabel: 'Settings',
-          drawerIcon: ({ color, size }) => (
-            <Ionicons name="settings" size={size} color={color} />
-          ),
+          drawerIcon: ({ color, size }) => <Ionicons name="settings" size={size} color={color} />,
         }}
       />
       <Drawer.Screen

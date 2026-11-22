@@ -1,12 +1,8 @@
+import * as Application from 'expo-application';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
-import * as Application from 'expo-application';
-import {
-  checkForUpdate,
-  downloadAndInstallApk,
-  type RemoteVersion,
-} from '../../lib/appUpdate';
 import RoundedButton from '../../components/RoundedButton';
+import { checkForUpdate, downloadAndInstallApk, type RemoteVersion } from '../../lib/appUpdate';
 
 type Phase =
   | { kind: 'idle' }
@@ -47,7 +43,7 @@ export default function UpdateScreen() {
     setPhase({ kind: 'downloading', remote, progress: 0 });
     try {
       await downloadAndInstallApk(remote.apkUrl, (fraction) =>
-        setPhase({ kind: 'downloading', remote, progress: fraction })
+        setPhase({ kind: 'downloading', remote, progress: fraction }),
       );
       setPhase({ kind: 'idle' });
     } catch (e) {
@@ -58,8 +54,7 @@ export default function UpdateScreen() {
     }
   };
 
-  const percent =
-    phase.kind === 'downloading' ? Math.round(phase.progress * 100) : 0;
+  const percent = phase.kind === 'downloading' ? Math.round(phase.progress * 100) : 0;
 
   return (
     <View style={styles.container}>
@@ -83,9 +78,7 @@ export default function UpdateScreen() {
 
       {phase.kind === 'upToDate' && (
         <View style={[styles.card, styles.successCard]}>
-          <Text style={styles.successText}>
-            App already updated to the latest version.
-          </Text>
+          <Text style={styles.successText}>App already updated to the latest version.</Text>
         </View>
       )}
 
@@ -114,9 +107,7 @@ export default function UpdateScreen() {
         <RoundedButton title="Check for update" onPress={handleCheck} />
       )}
 
-      {(phase.kind === 'available' ||
-        phase.kind === 'upToDate' ||
-        phase.kind === 'error') && (
+      {(phase.kind === 'available' || phase.kind === 'upToDate' || phase.kind === 'error') && (
         <Pressable onPress={handleCheck} style={styles.retry}>
           <Text style={styles.retryText}>Check again</Text>
         </Pressable>

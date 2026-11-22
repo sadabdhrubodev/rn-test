@@ -1,0 +1,113 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "9be65ce4-9ed0-4714-b9cc-f0206a1028fb",
+  "prevIds": [
+    "7e7ed714-587d-4f62-9b26-c6201ab03d34"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "app_admin_verification"
+      ],
+      "writes": [
+        "s|tbl|public.app_admin_verification",
+        "n|tbl|public.app_admin_verification",
+        "e|tbl|public.app_admin_verification",
+        "n|rel|public.app_admin_verification",
+        "n|type|public.app_admin_verification"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "app_user_verification"
+      ],
+      "writes": [
+        "s|tbl|public.app_user_verification",
+        "n|tbl|public.app_user_verification",
+        "e|tbl|public.app_user_verification",
+        "n|rel|public.app_user_verification",
+        "n|type|public.app_user_verification"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"app_admin_verification\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"app_user_verification\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"app_admin_verification\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"app_admin_verification\",\"identifier\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"app_admin_verification\",\"value\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"app_admin_verification\",\"expires_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"app_admin_verification\",\"created_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"app_admin_verification\",\"updated_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"app_user_verification\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"app_user_verification\",\"identifier\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"app_user_verification\",\"value\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"app_user_verification\",\"expires_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"app_user_verification\",\"created_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"app_user_verification\",\"updated_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"app_admin_verification\",\"app_admin_verification_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"app_user_verification\",\"app_user_verification_pkey\"]"
+    }
+  ]
+}

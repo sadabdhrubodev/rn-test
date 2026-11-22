@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { router } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import RoundedButton from '../../components/RoundedButton';
 
 const FAQS = [
@@ -22,8 +22,7 @@ const FAQS = [
   },
   {
     question: 'Where do I send feedback?',
-    answer:
-      'Use the Feedback screen from the Home page to rate the app and send us a message.',
+    answer: 'Use the Feedback screen from the Home page to rate the app and send us a message.',
   },
 ];
 
@@ -38,16 +37,9 @@ export default function HelpScreen() {
         const open = openIndex === index;
         return (
           <View key={item.question} style={styles.card}>
-            <Pressable
-              onPress={() => setOpenIndex(open ? null : index)}
-              style={styles.row}
-            >
+            <Pressable onPress={() => setOpenIndex(open ? null : index)} style={styles.row}>
               <Text style={styles.question}>{item.question}</Text>
-              <Ionicons
-                name={open ? 'chevron-up' : 'chevron-down'}
-                size={20}
-                color="#6200ee"
-              />
+              <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={20} color="#6200ee" />
             </Pressable>
             {open && <Text style={styles.answer}>{item.answer}</Text>}
           </View>
