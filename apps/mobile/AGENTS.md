@@ -18,8 +18,16 @@ Package: `com.example.helowrldApp`.
 - Auth (when built): tokens in `expo-secure-store`, `Authorization: Bearer`
   header, 401 clears session and routes to login. Test on dev/release builds
   only — Expo Go has no native modules.
+- API base URL: `lib/config.ts` reads `EXPO_PUBLIC_API_URL`, emulator
+  default `http://10.0.2.2:4000`. Physical device needs LAN IP via
+  `EXPO_PUBLIC_API_URL` (local `.env`, gitignored).
 - Release: `bun run build:apk:release` in `apps/mobile/`, install on
   `emulator-5554`, check logcat for `FATAL EXCEPTION`.
+- Local `expo run:android` needs the SDK location: either export
+  `ANDROID_HOME=$HOME/Library/Android/sdk` in the shell, or write
+  `sdk.dir=/Users/<you>/Library/Android/sdk` into
+  `apps/mobile/android/local.properties` (gitignored). Without it Gradle
+  fails with "SDK location not found".
 
 ## Verify
 

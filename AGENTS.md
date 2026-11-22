@@ -24,6 +24,7 @@ live next to the code — read that file before touching that area:
 - `apps/admin` — Next.js App Router, port 3001
 - `packages/db` (`@repo/db`), `packages/auth` (`@repo/auth`),
   `packages/validation-schema` (`@repo/validation-schema`),
+  `packages/logger` (`@repo/logger`),
   `packages/ui` (`@repo/ui`), `packages/utils` (`@repo/utils`)
 - Bun workspaces + Turborepo. Package manager is `bun`, lockfile `bun.lock`.
 

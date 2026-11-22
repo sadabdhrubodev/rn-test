@@ -7,9 +7,22 @@ import { HealthController } from './modules/health/health.controller';
 import { UserAuthController } from './modules/user-auth/user-auth.controller';
 import { UserAuthGuard } from './modules/user-auth/user-auth.guard';
 import { UserAuthService } from './modules/user-auth/user-auth.service';
+import { UserManagementController } from './modules/user-management/user-management.controller';
+import { UserManagementService } from './modules/user-management/user-management.service';
 
 @Module({
-  controllers: [HealthController, UserAuthController, AdminAuthController],
-  providers: [UserAuthService, AdminAuthService, UserAuthGuard, AdminAuthGuard],
+  controllers: [
+    HealthController,
+    UserAuthController,
+    AdminAuthController,
+    UserManagementController,
+  ],
+  providers: [
+    UserAuthService,
+    AdminAuthService,
+    UserAuthGuard,
+    AdminAuthGuard,
+    UserManagementService,
+  ],
 })
 export class AppModule {}

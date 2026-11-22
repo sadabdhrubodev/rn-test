@@ -18,7 +18,12 @@ export default function UpdatePrompt() {
   useEffect(() => {
     let cancelled = false;
     const runCheck = async () => {
-      const result = await checkForUpdate();
+      let result: Awaited<ReturnType<typeof checkForUpdate>>;
+      try {
+        result = await checkForUpdate();
+      } catch {
+        return;
+      }
       if (cancelled || !result.available) {
         return;
       }

@@ -1,24 +1,34 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+
+import { useAuth } from '../../lib/auth';
 
 export default function ProfileScreen() {
+  const { user, logout } = useAuth();
+
   return (
     <View style={styles.container}>
       <View style={styles.content}>
         <View style={styles.avatarCircle}>
-          <Text style={styles.avatarText}>S</Text>
+          <Text style={styles.avatarText}>{(user?.name ?? '?').charAt(0).toUpperCase()}</Text>
         </View>
         <Text style={styles.title}>Profile</Text>
         <View style={styles.card}>
           <Text style={styles.row}>
-            <Text style={styles.label}>Name: </Text>Sadab Dhrubo
+            <Text style={styles.label}>Name: </Text>
+            {user?.name ?? '...'}
           </Text>
           <Text style={styles.row}>
-            <Text style={styles.label}>Email: </Text>sadab@example.com
+            <Text style={styles.label}>Email: </Text>
+            {user?.email ?? '...'}
           </Text>
           <Text style={styles.row}>
-            <Text style={styles.label}>Member since: </Text>2026
+            <Text style={styles.label}>Member since: </Text>
+            {user ? new Date(user.createdAt).getFullYear().toString() : '...'}
           </Text>
         </View>
+        <Pressable style={styles.button} onPress={() => void logout()}>
+          <Text style={styles.buttonText}>Sign out</Text>
+        </Pressable>
       </View>
     </View>
   );
@@ -79,5 +89,17 @@ const styles = StyleSheet.create({
   label: {
     fontWeight: '600',
     color: '#6200ee',
+  },
+  button: {
+    backgroundColor: '#6200ee',
+    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 32,
+    alignItems: 'center',
+  },
+  buttonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
   },
 });

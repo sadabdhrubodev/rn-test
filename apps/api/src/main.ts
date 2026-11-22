@@ -2,14 +2,19 @@ import 'dotenv/config';
 import 'reflect-metadata';
 
 import { NestFactory } from '@nestjs/core';
+import { logger } from '@repo/logger';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import { rateLimit } from 'express-rate-limit';
 
 import { AppModule } from './app.module';
+import { PinoNestLogger } from './lib/nest-logger';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, {
+    logger: new PinoNestLogger('Nest'),
+  });
+  app.useLogger(new PinoNestLogger('App'));
   app.use(cookieParser());
   app.use(
     cors({
@@ -25,7 +30,10 @@ async function bootstrap() {
 
   const port = Number(process.env.PORT ?? 4000);
   await app.listen(port);
-  console.log(`api listening on :${port}`);
+  logger.info(`api listening on :${port}`);
 }
 
-bootstrap();
+bootstrap().catch((err) => {
+  logger.fatal({ err }, 'api failed to boot');
+  process.exit(1);
+});

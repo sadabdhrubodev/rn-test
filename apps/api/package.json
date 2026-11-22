@@ -14,6 +14,7 @@
     "@nestjs/platform-express": "catalog:",
     "@repo/auth": "workspace:*",
     "@repo/db": "workspace:*",
+    "@repo/logger": "workspace:*",
     "@repo/validation-schema": "workspace:*",
     "bcryptjs": "catalog:",
     "better-auth": "catalog:",
