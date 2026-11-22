@@ -62,6 +62,9 @@ live next to the code — read that file before touching that area:
 
 - Lint/format: Biome (`bun run lint`, fix with `bun run format`).
   Pre-commit hook runs `typecheck + lint` and blocks on failure.
+- After writing code, every file you touched must be lint- and
+  format-error-free: run `bunx biome check <touched files>` and fix all
+  findings before finishing. Do not leave known lint/format errors behind.
 - Shared helpers go in the app's global utils dir; module-specific helpers
   stay inside the module. No duplicated logic across modules.
 - Typecheck must pass: `bunx turbo run typecheck` (8 workspaces).
